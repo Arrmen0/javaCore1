@@ -1,8 +1,9 @@
 package homeworks.employee;
 
 import java.util.Objects;
+import homeworks.employee.exception.InvalidSalaryException;
 
-public class Employee {
+public class Employee{
 
     private String name;
     private String surname;
@@ -10,13 +11,16 @@ public class Employee {
     private int salary;
     private Company company;
     private String position;
+    private EmployeeStatus status;
+    private Department department;
 
     public Employee() {
+        this.status = EmployeeStatus.ACTIVE;
     }
 
     public Employee(String name, String surname,
                     String employeeID, int salary,
-                    Company company, String position) {
+                    Company company, String position, Department department) {
 
         this.name = name;
         this.surname = surname;
@@ -24,6 +28,8 @@ public class Employee {
         this.salary = salary;
         this.company = company;
         this.position = position;
+        this.status = EmployeeStatus.ACTIVE;
+        this.department = department;
     }
 
     public String getName() {
@@ -55,6 +61,10 @@ public class Employee {
     }
 
     public void setSalary(int salary){
+
+        if (salary <= 0){
+            throw new InvalidSalaryException("Salary must be greater than 0.");
+        }
         this.salary = salary;
     }
 
@@ -72,6 +82,22 @@ public class Employee {
 
     public void setPosition(String position){
         this.position = position;
+    }
+
+    public EmployeeStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(EmployeeStatus status) {
+        this.status = status;
+    }
+
+    public void setDepartament(Department departament) {
+        this.department = departament;
+    }
+
+    public Department getDepartament() {
+        return department;
     }
 
     @Override

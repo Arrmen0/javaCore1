@@ -1,20 +1,24 @@
 package homeworks.employee;
 
+import homeworks.employee.exception.DuplicateEmployeeException;
+import homeworks.employee.exception.EmployeeNotFoundException;
+
 public class EmployeeStorage {
 
     private Employee[] employees = new Employee[10];
     private int size = 0;
 
     //1. Աշխատակցի ավելացում
-    public void addEmployee(Employee employee) {
-
-        if (searchById(employee.getEmployeeID()) != null) {
-            System.out.println("Employee with ID " + employee.getEmployeeID() + " already exists.");
-            return;
+    public void addEmployee (Employee employee)
+        throws DuplicateEmployeeException{
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getEmployeeID().equals(employee.getEmployeeID())){
+                throw new DuplicateEmployeeException("Employee with ID " + employee.getEmployeeID() + " already exists.");
         }
-
-        if (size == employees.length) {
+        }
+        if (size == employees.length){
             Employee[] newEmployees = new Employee[employees.length * 2];
+
             for (int i = 0; i < size; i++) {
                 newEmployees[i] = employees[i];
             }
@@ -22,7 +26,6 @@ public class EmployeeStorage {
         }
         employees[size] = employee;
         size++;
-
         System.out.println("Employee successfully added!");
     }
 
@@ -38,15 +41,17 @@ public class EmployeeStorage {
     }
 
     //3. Որոնում Employee ID-ով
-    public Employee searchById(String employeeID) {
-        for (int i = 0; i < size; i++) {
-            if (employees[i].getEmployeeID().equals(employeeID)) {
-                return employees[i];
-            }
-        }
-        return null;
-    }
+   public Employee searchById(String employeeID)
+        throws EmployeeNotFoundException {
 
+       for (int i = 0; i < size; i++) {
+
+           if (employees[i].getEmployeeID().equals(employeeID)) {
+               return employees[i];
+           }
+       }
+       throw new EmployeeNotFoundException("Employee with ID " + employeeID + " not found.");
+   }
     //4. Որոնում ընկերության անունով
     public void searchByCompany(String companyName) {
         boolean found = false;
@@ -58,6 +63,21 @@ public class EmployeeStorage {
         }
         if (!found) {
             System.out.println("No employees found company for company " + companyName);
+        }
+    }
+
+    public void searchByMinSalary(int minSalary){
+        boolean found = false;
+
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getSalary() >=minSalary){
+                System.out.println(employees[i]);
+                found = true;
+            }
+        }
+
+        if (!found){
+            System.out.println("No employees found with salary >= " + minSalary);
         }
     }
 
@@ -122,6 +142,36 @@ public class EmployeeStorage {
 
         }
 
+    public void deleteById(String employeeID)
+            throws EmployeeNotFoundException {
+
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getEmployeeID().equals(employeeID)){
+
+                for (int j = i; j < size - 1; j++) {
+                    employees[j] = employees[j + 1];
+                }
+
+                employees[size - 1] = null;
+                size--;
+
+                return;
+            }
+        }
+
+        throw new EmployeeNotFoundException("Employee with ID " + employeeID + " not found.");
+    }
+
+    public int countEmployeesByCompany(String companyId){
+        int count = 0;
+
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getCompany() !=null && employees[i].getCompany().getCompanyId().equals(companyId)){
+                count++;
+            }
+        }
+        return count;
+    }
 
     }
 
