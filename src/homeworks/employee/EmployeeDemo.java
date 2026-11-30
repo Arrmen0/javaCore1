@@ -1,6 +1,5 @@
 package homeworks.employee;
 
-import homeworks.employee.exception.CompanyNotFoundException;
 import homeworks.employee.exception.DuplicateEmployeeException;
 import homeworks.employee.exception.EmployeeNotFoundException;
 import homeworks.employee.exception.InvalidSalaryException;
@@ -28,9 +27,9 @@ public class EmployeeDemo {
             System.out.println("Please input 8 for PRINT EMPLOYEES BY COMPANY ID");
             System.out.println("Please input 9 for  CHANGE EMPLOYEE COMPANY");
             System.out.println("Please input 10 for PRINT EMPLOYEE COMPANY");
-            System.out.println("Please input 11 for SEARCH BY MINIMUM SALARY");
-            System.out.println("Please input 12 for DELETE EMPLOYEE");
-            System.out.println("Please input 13 for COUNT EMPLOYEES BY COMPANY");
+            System.out.println("Please input 11 for CHANGE EMPLOYEE STATUS");
+            System.out.println("Please input 12 for SEARCH EMPLOYEE BY STATUS");
+            System.out.println("Please input 13 for SEARCH EMPLOYEE BY DEPARTMENT");
 
             System.out.println("input:" );
 
@@ -88,6 +87,7 @@ public class EmployeeDemo {
                     } catch (DuplicateEmployeeException e) {
                         System.out.println("Error: " + e.getMessage());
                     }
+                    break;
 
 
                 case 2:
@@ -218,15 +218,19 @@ public class EmployeeDemo {
                     break;
                 }
 
-                case 11:
-                    System.out.println("Please input minimum salary:");
-                    int minSalary = scanner.nextInt();
-                    scanner.nextLine();
+                case 11: {
+                    System.out.println("Please input employee ID:");
+                    String id = scanner.nextLine();
 
-                    employeeStorage.searchBYMinSalary(minSalary);
+                    try {
+                        Employee emp = employeeStorage.searchById(id);
 
-                    break;
-
+                        System.out.println("Choose new status:");
+                        for (EmployeeStatus status : EmployeeStatus.values()) {
+                            System.out.println(status);
+                        }
+                    }
+                }
                 case 12:{
                     System.out.println("Please input employee ID:");
                     String deleteID = scanner.nextLine();
@@ -237,10 +241,8 @@ public class EmployeeDemo {
                     } catch (EmployeeNotFoundException e) {
                         System.out.println("Error: " + e.getMessage());
                     }
-            }
-                default:
-                    System.out.println("Invalid comand! Please try again");
                     break;
+            }
 
                 case 13:
                     System.out.println("Please input company Id:");
@@ -254,6 +256,10 @@ public class EmployeeDemo {
                         int count = employeeStorage.countEmployeesByCompany(countCompanyId);
                         System.out.println("Number of employees in " + countCompany.getName() + ": " + count);
                     }
+                    break;
+
+                default:
+                    System.out.println("Invalid comand! Please try again");
                     break;
             }
 

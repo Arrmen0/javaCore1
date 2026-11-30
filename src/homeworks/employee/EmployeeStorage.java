@@ -130,18 +130,6 @@ public class EmployeeStorage {
         }
     }
 
-    public int countEmployeesByCompany(String comanyId) {
-        int count = 0;
-
-        for (int i = 0; i < size; i++) {
-            if (employees[i].getCompany() != null && employees[i].getCompany().getCompanyId().equals(comanyId)) {
-                count++;
-            }
-        }
-            return count;
-
-        }
-
     public void deleteById(String employeeID)
             throws EmployeeNotFoundException {
 

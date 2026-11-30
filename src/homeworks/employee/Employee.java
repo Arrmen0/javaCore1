@@ -92,11 +92,11 @@ public class Employee{
         this.status = status;
     }
 
-    public void setDepartament(Department departament) {
-        this.department = departament;
+    public void setDepartment(Department department) {
+        this.department = department;
     }
 
-    public Department getDepartament() {
+    public Department getDepartment() {
         return department;
     }
 
@@ -109,6 +109,8 @@ public class Employee{
                 ", salary=" + salary +
                 ", company=" + company +
                 ", position='" + position + '\'' +
+                ", status=" + status +
+                ", department=" + department +
                 '}';
     }
 
