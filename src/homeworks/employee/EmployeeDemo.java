@@ -73,7 +73,7 @@ public class EmployeeDemo {
 
                     String departmentInput = scanner.nextLine();
 
-                    Department department = Department.valueOf(departmentInput.toUpperCase());
+                    Department department = Department.valueOf(departmentInput.trim().toUpperCase(Locale.ROOT));
 
                     Company company = companyStorage.getById(companyId);
 
