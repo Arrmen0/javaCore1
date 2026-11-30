@@ -4,7 +4,7 @@ public enum EmployeeStatus {
 
     ACTIVE,
     ON_LEAVE,
-    INACHTIVE,
+    INACTIVE,
     FIRED,
 
 }

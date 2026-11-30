@@ -30,6 +30,9 @@ public class EmployeeDemo {
             System.out.println("Please input 11 for CHANGE EMPLOYEE STATUS");
             System.out.println("Please input 12 for SEARCH EMPLOYEE BY STATUS");
             System.out.println("Please input 13 for SEARCH EMPLOYEE BY DEPARTMENT");
+            System.out.println("Please input 14 for CHANGE EMPLOYEE SALARY");
+            System.out.println("Please input 15 for PRINT AVAILABLE STATUSES");
+            System.out.println("Please input 16 for PRINT AVAILABLE DEPARTMENTS");
 
             System.out.println("input:" );
 
@@ -200,19 +203,9 @@ public class EmployeeDemo {
                     try {
                         Employee emp = employeeStorage.searchById(Id);
 
-                        System.out.println("Current salary: " + emp.getSalary());
-
-                        System.out.println("Enter new salary:");
-                        int newSalary = scanner.nextInt();
-                        scanner.nextLine();
-
-                        try {
-                            emp.setSalary(newSalary);
-                            System.out.println("Salary successfully updated!");
-                        } catch (InvalidSalaryException e) {
-                            System.out.println("Error: " + e.getMessage());
-                        }
-                    } catch (EmployeeNotFoundException e) {
+                        System.out.println("Employee company:");;
+                        System.out.println(emp.getCompany());
+                    }catch (EmployeeNotFoundException e){
                         System.out.println("Error: " + e.getMessage());
                     }
                     break;
@@ -225,42 +218,104 @@ public class EmployeeDemo {
                     try {
                         Employee emp = employeeStorage.searchById(id);
 
-                        System.out.println("Choose new status:");
+                        System.out.println("Current new status: " + emp.getStatus());
+
+                        System.out.println("Available statuses:");
                         for (EmployeeStatus status : EmployeeStatus.values()) {
                             System.out.println(status);
                         }
+                        System.out.println("Enter new status:");
+                        String newStatus = scanner.nextLine();
+
+                        try {
+                            EmployeeStatus status = EmployeeStatus.valueOf(newStatus.toUpperCase(Locale.ROOT));
+                            emp.setStatus(status);
+
+                            System.out.println("Employe status successfully updeted!");
+                        }catch (IllegalArgumentException e){
+                            System.out.println("Invalid employee status!");
+                        }
+                    }catch (EmployeeNotFoundException e){
+                        System.out.println("Error: " + e.getMessage());
                     }
+                    break;
                 }
                 case 12:{
-                    System.out.println("Please input employee ID:");
-                    String deleteID = scanner.nextLine();
+                    System.out.println("Please input employee status:");
+                    System.out.println("ACTIVE, ON_LEAVE, INACTIVE, FIRED");
+
+                    String statusInput = scanner.nextLine();
 
                     try {
-                        employeeStorage.deleteById(deleteID);
-                        System.out.println("Employee successfully deleted!");
-                    } catch (EmployeeNotFoundException e) {
-                        System.out.println("Error: " + e.getMessage());
+                        EmployeeStatus status = EmployeeStatus.valueOf(statusInput.toUpperCase(Locale.ROOT));
+
+                        employeeStorage.searchByStatus(status);
+                    }catch (IllegalArgumentException e) {
+                        System.out.println("Invalid employee status!");
                     }
                     break;
             }
 
-                case 13:
+                case 13: {
                     System.out.println("Please input company Id:");
                     String countCompanyId = scanner.nextLine();
 
                     Company countCompany = companyStorage.getById(countCompanyId);
 
-                    if (countCompany == null){
+                    if (countCompany == null) {
                         System.out.println("Company not found!");
-                    }else {
+                    } else {
                         int count = employeeStorage.countEmployeesByCompany(countCompanyId);
                         System.out.println("Number of employees in " + countCompany.getName() + ": " + count);
                     }
                     break;
+                }
 
                 default:
                     System.out.println("Invalid comand! Please try again");
                     break;
+
+                case 14: {
+                    System.out.println("Please input employee ID:");
+                    String id = scanner.nextLine();
+
+                    try {
+                        Employee emp = employeeStorage.searchById(id);
+
+                        System.out.println("Current salary: " + emp.getSalary());
+
+                        System.out.println("Enter new salary:");
+                        int newSalary = scanner.nextInt();
+                        scanner.nextLine();
+
+                        emp.setSalary(newSalary);
+
+                        System.out.println("Salary successfully updated!");
+                    } catch (EmployeeNotFoundException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    } catch (InvalidSalaryException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
+                    break;
+                }
+
+                    case 15: {
+                        System.out.println("Available Employee Statuses:");
+
+                        for (EmployeeStatus status : EmployeeStatus.values()) {
+                            System.out.println(status);
+
+                        }
+                        break;
+                    }
+                case 16:{
+                    System.out.println("Available Departments:");
+
+                    for (Department department1 : Department.values()) {
+                        System.out.println(department1);
+                    }
+                    break;
+                }
             }
 
         }

@@ -1,7 +1,7 @@
 package homeworks.employee;
 
-import java.util.Objects;
 import homeworks.employee.exception.InvalidSalaryException;
+import java.util.Objects;
 
 public class Employee{
 
@@ -25,7 +25,7 @@ public class Employee{
         this.name = name;
         this.surname = surname;
         this.employeeID = employeeID;
-        this.salary = salary;
+        setSalary(salary);
         this.company = company;
         this.position = position;
         this.status = EmployeeStatus.ACTIVE;

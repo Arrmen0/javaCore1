@@ -1,5 +1,6 @@
 package homeworks.employee;
 
+import homeworks.employee.exception.CompanyNotFoundException;
 import homeworks.employee.exception.EmployeeNotFoundException;
 
 public class CompanyStorage {
@@ -10,15 +11,15 @@ public class CompanyStorage {
     public void add(Company company) {
         for (int i = 0; i < size; i++) {
             if (companies[i].getCompanyId().equals(company.getCompanyId())) {
-                System.out.println("Company already exists!");
+                System.out.println("Company with ID " + company.getCompanyId() + " already axists! ");
                 return;
             }
         }
         if (size == companies.length) {
             grow();
         }
-        companies[size] = company;
-        size++;
+        companies[size++] = company;
+        System.out.println("Company successfully added!");
     }
 
     private void grow() {
@@ -30,12 +31,16 @@ public class CompanyStorage {
     }
 
     public void printAll() {
+        if (size == 0){
+            System.out.println("No companies found.");
+            return;
+        }
         for (int i = 0; i < size; i++) {
             System.out.println(companies[i]);
         }
     }
 
-    public Company getById(String id) {
+    public Company getById(String id)  {
         for (int i = 0; i < size; i++) {
             if (companies[i].getCompanyId().equals(id)) {
                 return companies[i];

@@ -161,6 +161,34 @@ public class EmployeeStorage {
         return count;
     }
 
+    public void searchByStatus(EmployeeStatus status){
+        boolean found = false;
+
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getStatus() == status){
+                System.out.println(employees[i]);
+                found = true;
+            }
+        }
+        if (!found){
+            System.out.println("No employees found with status " + status);
+        }
+    }
+
+    public void searchByDepartment(Department department){
+        boolean found = false;
+
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getDepartment() == department){
+                System.out.println(employees[i]);
+                found = true;
+            }
+        }
+        if (!found){
+            System.out.println("No employees found in department " + department);
+        }
+    }
+
     }
 
 
